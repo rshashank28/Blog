@@ -1,27 +1,34 @@
-import mongoose from 'mongoose'
-
-const userSchema = new mongoose.Schema({
-    name:{
-        type:String,
-        required:true,
-        min:3
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
     },
-    email:{
-        type:email,
-        required:true,
-        unique:true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    password:{
-        type:String,
-        required:true,
-        min:8
+    password: {
+      type: String,
+      required: true,
+      min: 8,
     },
-    phone:{
-        type:String,
-        required:true,
-        unique:true
-    }
+    phone: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+  },
+  { timestamps: true }
+);
 
-},{timestamps:true})
-
-export const user = mongoose.model("User","userSchema") 
+userSchema.pre("save", async function () {
+  // Hash password before saving (pseudo-code, implement actual hashing)
+  if (this.isModified("password")) {
+    await bcrypt.hash(this.password, 10);
+  }
+});
+export const User = mongoose.model("User", userSchema);
