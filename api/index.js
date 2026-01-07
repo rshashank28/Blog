@@ -4,7 +4,7 @@ import { dbConnection } from './config/dbConnection.js'
 env.config()
 import authRouter from  "./routes/auth.routes.js"
 const PORT = process.env.PORT
-const app= express()
+const app = express()
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 
